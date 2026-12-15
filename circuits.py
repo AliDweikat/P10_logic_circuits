@@ -27,6 +27,12 @@ class Circuit:
 
 def read_circuit(path) -> Circuit:
     """Read 'INPUTS a b c', 'OUTPUTS f', then gate lines 'name = TYPE x [y]' (any order)."""
+    
+    with open(path, "r") as file:
+        content = file.read()
+        
+    lines = content.splitlines()
+    
     raise NotImplementedError("read_circuit")
 
 
