@@ -30,10 +30,44 @@ def read_circuit(path) -> Circuit:
     
     with open(path, "r") as file:
         content = file.read()
-        
+
     lines = content.splitlines()
+
+    inputs = []
+    outputs = []
+
+    for line in lines:
+        parts = line.split()
+
+        if not parts:
+            continue
+
+        if parts[0] == "INPUTS":
+            inputs = parts[1:]
+
+        elif parts[0] == "OUTPUTS":
+            outputs = parts[1:]
+
+    circuit = Circuit(inputs, outputs)
+
+    for line in lines:
+        parts = line.split()
+
+        if not parts:
+            continue
+
+        if parts[0] in ("INPUTS", "OUTPUTS"):
+            continue
+
+        name = parts[0]
+        gate_type = parts[2]
+        gate_inputs = parts[3:]
+
+        circuit.add_gate(name, gate_type, *gate_inputs)
+
+    return circuit  
     
-    raise NotImplementedError("read_circuit")
+    #raise NotImplementedError("read_circuit")
 
 
 def evaluate(circuit: Circuit, values: dict[str, int]) -> dict[str, int]:
