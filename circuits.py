@@ -59,28 +59,38 @@ def read_circuit(path) -> Circuit:
         if parts[0] in ("INPUTS", "OUTPUTS"):
             continue
 
-        name = parts[0]
+        name = parts[0]  
         gate_type = parts[2]
         gate_inputs = parts[3:]
 
-        circuit.add_gate(name, gate_type, *gate_inputs)
+        circuit.add_gate(name, gate_type, *gate_inputs) 
 
     return circuit  
     
     #raise NotImplementedError("read_circuit")
 
 
-def evaluate(circuit: Circuit, values: dict[str, int]) -> dict[str, int]:
+def evaluate(circuit: Circuit, values: dict[str, int]) -> dict[str, int]:  # takes
     """The value of every output for the given input values (0 or 1).
 
     The gates may be listed in any order: evaluate them in topological order.
     """
+    
+    circuit.gates
+    
+    for k, v in values.items():
+    
+    results = {}
+    
+    return results 
+    
     raise NotImplementedError("evaluate")
 
 
 def truth_table(circuit: Circuit) -> list[tuple[tuple[int, ...], tuple[int, ...]]]:
     """All 2^n rows as (input bits, output bits), inputs in the order of circuit.inputs,
     rows in the order 00..0, 00..1, ..., 11..1."""
+    
     raise NotImplementedError("truth_table")
 
 
