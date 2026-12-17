@@ -75,20 +75,21 @@ def evaluate(circuit: Circuit, values: dict[str, int]) -> dict[str, int]:  # tak
 
     The gates may be listed in any order: evaluate them in topological order.
     """
-    remaning = circuit.gates.items()
-    for name, gate_info in remaning  :
-        """what we want to do here is add all of the gates and then cheack if we can do them
+    
+    """what we want to do here is add all of the gates and then cheack if we can do them
         
         if we can we do it and then remove it from the lis tso we dont do it again
         until were done with it
-        """
+    """
         #name is the name of the output like g4
         #gate_info is both for the gate type and its inputs
         #so we somehow need to go over every gate and amke sure we have theyre inputs
         
-        gate_name, gate_inputs = gate_info
+    remaining = circuit.gates.items()
+    while remaining:
         
-        remaning =
+        for name, (gate_kind, gate_inputs) in remaining.items:
+            if all(i in values for i in gate_inputs): # all inputs known?
         if gate_name == "AND":
             result = gate & b
         elif gate_name == "OR":
@@ -96,7 +97,11 @@ def evaluate(circuit: Circuit, values: dict[str, int]) -> dict[str, int]:  # tak
         elif gate_name == "XOR":
             result = a ^ b
         elif gate_name == "NOT"
-            
+        
+         # is there a better way to do this insted of all ifs?
+        
+        del remaining[name]
+
     results = {}
     
     return results 
