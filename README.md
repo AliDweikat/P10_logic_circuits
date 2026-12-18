@@ -1,42 +1,41 @@
-# P10 · Logic Circuit Simulator ★★★
+# P10 · Logic Circuit Simulator
 
-Starter code for the mini project *Discrete Mathematics in Code*. The full task description, rules and grading are in the project document; this README only explains the starter.
+A small simulator for digital circuits made of AND, OR, XOR and NOT gates. It reads circuits from text files, works out their truth tables, builds adders from gates, and builds circuits from truth tables.
 
-## Quick start
+Repository / team: [team number, members, link if you use Git]
+
+## How to run
+
+Needs Python 3.11 or newer. The solution itself uses only the standard library (matplotlib is only in `requirements.txt` in case you add plots).
 
 ```bash
-python main.py --data data_sample     # runs every core task; unfinished ones print [TODO]
-python -m pytest                      # runs the tests
+python3 -m pip install -r requirements.txt   # installs pytest
+python3 main.py                     # run every task on our team's data (the folder data/)
+python3 -m pytest                   # run the tests
 ```
 
-When your team's data is published, copy it into a folder `data/` and run `python main.py --data data`. All results in your report must come from your own data.
+Our team's data (P10B) is in the folder `data/`.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `main.py` | Runs all core tasks on a data folder. Extend it as you go. |
-| `circuits.py` | The `Circuit` class is **provided**. **You write:** reading, evaluation in topological order, truth tables, adders, sum of products, extensions. |
-| `tests/test_circuits.py` | First tests; add your own. |
-| `data_sample/` | Sample data in the same format as your team's data. |
-| `docs/` | Templates: design document, report outline, AI use declaration, contribution form. |
+| `main.py` | Runs all tasks on a data folder and prints the results |
+| `circuits.py` | The simulator. Part A: reading and evaluating. Part B: adders. Part C: truth tables and sum of products |
+| `theory.py` | The theory checks: 2^n rows, the 2^(2^n) Boolean functions, De Morgan's laws |
+| `tests/test_circuits.py` | The tests (`python -m pytest`) |
+| `data/` | Our team's data (P10B): circuit files and `truth_tables.txt` |
+| `docs/` | Design document, report outline, AI use declaration, contribution forms |
 
 ## Data format
 
-- `circuits/circuit_*.txt`: `INPUTS a b c`, `OUTPUTS f`, then one gate per line as `name = TYPE input1 [input2]` with TYPE in AND, OR, XOR (two inputs) and NOT (one input). **Gates are listed in no particular order.**
-- `truth_tables.txt`: your functions F (3 variables) and G (4 variables): a line `FUNCTION name variables`, then one line per input row, `bits value`.
+- `circuits/circuit_*.txt`: `INPUTS a b c`, `OUTPUTS f`, then one gate per line as `name = TYPE input1 [input2]`, with TYPE one of AND, OR, XOR (two inputs) or NOT (one input). Gates may be in any order. Lines starting with `#` are comments.
+- `truth_tables.txt`: a line `FUNCTION name variables`, then one line per row, `bits value`.
 
-## Core tasks → functions
+## How it works, briefly
 
-1. Read circuits, evaluate them and print their truth tables → `read_circuit`, `evaluate`, `truth_table`
-2. Half adder, full adder and 4-bit ripple-carry adder from AND, OR, NOT and XOR → `half_adder`, `full_adder`, `ripple_carry_adder`
-3. Verify the 4-bit adder against integer addition for all 2⁹ inputs → `verify_adder`
-4. A sum-of-products circuit from a truth table, with its gate count → `read_truth_tables`, `sum_of_products`, `gate_count`
-
-**Theory to check:** n inputs give 2ⁿ rows; there are 2^(2ⁿ) Boolean functions of n variables (enumerate the 16 for n = 2); De Morgan's laws hold for gates.
-
-## Rules (short version)
-
-- Python 3.11+, standard library and matplotlib only.
-- Every team member must be able to explain every line. Declare AI use in `docs/ai_use_declaration.md`.
-- The final zip contains the code, tests, this README (rewritten for your solution), the report, the AI declaration and one contribution form per member.
+- A `Circuit` stores the input names, output names and a dictionary of gates (`name -> (type, inputs)`).
+- `evaluate` goes through the gates again and again. A gate is calculated as soon as all of its inputs are known. If a whole pass calculates nothing, there is a loop or a missing signal and it raises an error.
+- `truth_table` calls `evaluate` for all 2^n input combinations.
+- Adders are circuits: a full adder is two half adders and an OR, and the 4-bit adder chains four full adders (the carry out of one bit is the carry in of the next).
+- `sum_of_products` makes one AND-term for every row with value 1 (with a NOT gate for each 0 in the row) and joins the terms with OR gates.
