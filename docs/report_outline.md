@@ -1,4 +1,4 @@
-# Report outline (Week 13, 4–6 pages, PDF)
+# Report outline 
 
 1. **Introduction:** the problem and why it matters in software engineering.
 2. **Mathematical background:** the definitions and theorems you use, with references to the course.
